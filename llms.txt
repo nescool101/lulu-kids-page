@@ -13,7 +13,12 @@ Google Play Store: https://play.google.com/store/apps/details?id=com.lulukids.ap
 - [Términos de uso (ES)](https://lulu-kids-page.vercel.app/terms.html) · [Terms of Use (EN)](https://lulu-kids-page.vercel.app/en/terms.html)
 - [Política de privacidad (ES/EN)](https://lulu-kids-page.vercel.app/privacy.html)
 
-## Guías para padres en Español (20)
+## Guías para padres en Español (25)
+- [Noticias 2026: niños, pantallas y privacidad](https://lulu-kids-page.vercel.app/blog/noticias-ninos-pantallas-2026.html)
+- [Controles parentales en Android con Family Link](https://lulu-kids-page.vercel.app/blog/controles-parentales-android-family-link.html)
+- [Rabietas en niños: qué hacer y qué evitar](https://lulu-kids-page.vercel.app/blog/rabietas-berrinches-ninos.html)
+- [Motricidad fina: actividades de 2 a 6 años](https://lulu-kids-page.vercel.app/blog/motricidad-fina-actividades.html)
+- [Vacaciones de Navidad: actividades con niños](https://lulu-kids-page.vercel.app/blog/actividades-vacaciones-navidad-ninos.html)
 - [Animales para niños: vocabulario y curiosidad](https://lulu-kids-page.vercel.app/blog/animales-vocabulario-curiosidad.html)
 - [Apps seguras para niños: lista para padres](https://lulu-kids-page.vercel.app/blog/apps-seguras-ninos-checklist.html)
 - [Aprender a perder: frustración en los juegos](https://lulu-kids-page.vercel.app/blog/aprender-a-perder-frustracion-juegos.html)
@@ -35,7 +40,12 @@ Google Play Store: https://play.google.com/store/apps/details?id=com.lulukids.ap
 - [Rompecabezas para niños: beneficios y edades](https://lulu-kids-page.vercel.app/blog/rompecabezas-beneficios-ninos.html)
 - [Tiempo de pantalla en niños pequeños](https://lulu-kids-page.vercel.app/blog/tiempo-de-pantalla-rutina.html)
 
-## Parent Guides in English (20)
+## Parent Guides in English (25)
+- [Kids and screens news 2026: what changed](https://lulu-kids-page.vercel.app/en/blog/noticias-ninos-pantallas-2026.html): 2026 news on kids and screens: UK under-5 guidance, the AAP policy statement and the updated COPPA rule, with source links and our commentary.
+- [Parental controls on Android with Family Link](https://lulu-kids-page.vercel.app/en/blog/controles-parentales-android-family-link.html): How to set up Google Family Link step by step: child account, daily limit, downtime, app approvals, content filters and common mistakes to avoid.
+- [Toddler tantrums: what to do and what to avoid](https://lulu-kids-page.vercel.app/en/blog/rabietas-berrinches-ninos.html): How to handle tantrums from ages 1 to 5: staying calm, safety, limits, prevention, screens and when to talk to your pediatrician.
+- [Fine motor activities for ages 2 to 6](https://lulu-kids-page.vercel.app/en/blog/motricidad-fina-actividades.html): At-home fine motor activities for ages 2 to 6: tearing, threading, playdough, scissors, buttons and gentle preparation for handwriting.
+- [Winter break activities for kids at home](https://lulu-kids-page.vercel.app/en/blog/actividades-vacaciones-navidad-ninos.html): Winter holiday ideas for kids aged 2 to 8: a flexible daily plan, indoor games, crafts, cooking, outdoor time and sensible screen use.
 - [Animals for kids: vocabulary and curiosity](https://lulu-kids-page.vercel.app/en/blog/animales-vocabulario-curiosidad.html): How to use children's natural interest in animals to widen vocabulary, observe, ask questions and learn to care for living things.
 - [Safe apps for kids: a parent checklist](https://lulu-kids-page.vercel.app/en/blog/apps-seguras-ninos-checklist.html): What to check before installing a kids' app: ads, permissions, purchases, external links, data and parental controls, with a practical checklist.
 - [Learning to lose: frustration in games](https://lulu-kids-page.vercel.app/en/blog/aprender-a-perder-frustracion-juegos.html): Why children find it hard to lose or make mistakes, how to respond in the moment and which habits help games become a safe place to fail.
