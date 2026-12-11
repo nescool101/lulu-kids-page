@@ -17,6 +17,11 @@ const EN = { // en title/description for non-article pages (articles take theirs
 };
 // Short SEO titles (<=47 chars + " | Lulu Kids") per article: [es, en]. Optional desc overrides when the default is >160 chars.
 const TITLES = {
+  'noticias-ninos-pantallas-2026': ['Noticias 2026: niños, pantallas y privacidad', 'Kids and screens news 2026: what changed'],
+  'controles-parentales-android-family-link': ['Controles parentales en Android con Family Link', 'Parental controls on Android with Family Link'],
+  'rabietas-berrinches-ninos': ['Rabietas en niños: qué hacer y qué evitar', 'Toddler tantrums: what to do and what to avoid'],
+  'motricidad-fina-actividades': ['Motricidad fina: actividades de 2 a 6 años', 'Fine motor activities for ages 2 to 6'],
+  'actividades-vacaciones-navidad-ninos': ['Vacaciones de Navidad: actividades con niños', 'Winter break activities for kids at home'],
   'animales-vocabulario-curiosidad': ['Animales para niños: vocabulario y curiosidad', 'Animals for kids: vocabulary and curiosity'],
   'apps-seguras-ninos-checklist': ['Apps seguras para niños: lista para padres', 'Safe apps for kids: a parent checklist'],
   'aprender-a-perder-frustracion-juegos': ['Aprender a perder: frustración en los juegos', 'Learning to lose: frustration in games'],
