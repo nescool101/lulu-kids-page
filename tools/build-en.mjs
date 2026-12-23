@@ -83,6 +83,12 @@ const faqLd = (h, i) => { const sec = [...h.matchAll(/<section class="faq">(.*?)
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q.map(([, a, b]) => ({ '@type': 'Question', name: t(a), acceptedAnswer: { '@type': 'Answer', text: t(b) } })) })}</script>`; };
 const FAQ_RE = /<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","@type":"FAQPage".*?<\/script>\n?/;
 const esc = s => s.replace(/"/g, '&quot;');
+// og:locale + image size/alt on every page (idempotent)
+const social = h => {
+  if (!h.includes('property="og:image:width"')) h = h.replace(/<meta property="og:image" content="[^"]*">/, '$&\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Lulu Kids">');
+  if (!h.includes('property="og:locale"')) h = h.replace(/<meta property="og:site_name"[^>]*>/, '$&\n<meta property="og:locale" content="es_ES">\n<meta property="og:locale:alternate" content="en_US">');
+  return h;
+};
 for (const p of pages()) {
   let h = readFileSync(p, 'utf8');
   // 1) sources: hreflang block (replace any old one) after canonical
@@ -93,6 +99,10 @@ for (const p of pages()) {
   if (p === 'index.html') h = h.replace(/<title>.*?<\/title>/, '<title>Lulu Kids – Juegos educativos para niños</title>');
   if (ds) h = h.replace(/(<meta name="description" content=")[^"]*/, `$1${esc(ds)}`);
   h = h.replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">');
+  h = social(h);
+  // Article JSON-LD: brand author is an Organization; image = 1200x630 card, not the 180px touch icon
+  h = h.replace(/"author":\{"@type":"Person","name":"Lulu Kids"/, '"author":{"@type":"Organization","name":"Lulu Kids"')
+    .replace(/("image":"https:\/\/lulu-kids-page\.vercel\.app\/)apple-touch-icon\.png(","author")/, '$1og-1200x630.png$2');
   const sw = /<button([^>]*)onclick="L\([^"]*"([^>]*)>(.*?)<\/button>/;
   h = h.replace(sw, `<a class="langsw" href="${href(p, 1)}" hreflang="en" lang="en">English</a>`)
     .replace('<script src="/blog/blog.js"></script>\n', '')
@@ -109,7 +119,7 @@ for (const p of pages()) {
   if (faqLd(h, 0)) h = h.replace(/(<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","@type":"BreadcrumbList".*?<\/script>)/, `$1\n${faqLd(h, 0)}`);
   writeFileSync(p, h);
   // 2) English twin
-  const [t, d] = enMeta(p, h, cards), title = p === 'index.html' ? t : t + ' | Lulu Kids', cu = url(p, 1);
+  const [t, d] = enMeta(p, h, cards), title = /Lulu Kids/.test(t) ? t : t + ' | Lulu Kids', cu = url(p, 1);
   let e = strip(h, 'es').replace('<html lang="es">', '<html lang="en">');
   e = e.replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(d)}`)
@@ -150,6 +160,8 @@ for (const p of pages()) {
   const out = 'en/' + p; mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, e);
 }
 
+writeFileSync('privacy.html', social(readFileSync('privacy.html', 'utf8')));
+
 // sitemap.xml: every page in es + en with xhtml alternates; privacy.html is bilingual (single entry)
 const mod = p => (readFileSync(p, 'utf8').match(/"dateModified":\s*"([\d-]+)"/) || [])[1];
 const dates = pages().filter(p => p.startsWith('blog/') && p !== 'blog/index.html').map(mod).sort();
@@ -165,7 +177,7 @@ const llms = [
   '> App bilingüe (español e inglés) de juegos educativos, cuentos ilustrados y actividades sin internet para niños de 2 a 8+ años. Sin cuentas, sin recopilación de datos personales y disponible en Google Play.',
   '',
   `Sitio web: ${BASE}/ (Español) · ${BASE}/en/ (English)`,
-  'Google Play Store: https://play.google.com/store/apps/details?id=com.lulukids.app',
+  'Google Play Store: https://play.google.com/store/apps/details?id=app.lulukids.kids_app',
   '',
   '## Páginas principales / Main Pages',
   `- [Inicio (ES)](${BASE}/) · [English Home](${BASE}/en/)`,
