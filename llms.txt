@@ -13,7 +13,8 @@ Google Play Store: https://play.google.com/store/apps/details?id=app.lulukids.ki
 - [Términos de uso (ES)](https://lulu-kids-page.vercel.app/terms.html) · [Terms of Use (EN)](https://lulu-kids-page.vercel.app/en/terms.html)
 - [Política de privacidad (ES/EN)](https://lulu-kids-page.vercel.app/privacy.html)
 
-## Guías para padres en Español (25)
+## Guías para padres en Español (26)
+- [Juegos de movimiento en casa: 2 a 6 años](https://lulu-kids-page.vercel.app/blog/juegos-de-movimiento-motricidad-gruesa.html)
 - [Noticias 2026: niños, pantallas y privacidad](https://lulu-kids-page.vercel.app/blog/noticias-ninos-pantallas-2026.html)
 - [Controles parentales en Android con Family Link](https://lulu-kids-page.vercel.app/blog/controles-parentales-android-family-link.html)
 - [Rabietas en niños: qué hacer y qué evitar](https://lulu-kids-page.vercel.app/blog/rabietas-berrinches-ninos.html)
@@ -40,7 +41,8 @@ Google Play Store: https://play.google.com/store/apps/details?id=app.lulukids.ki
 - [Rompecabezas para niños: beneficios y edades](https://lulu-kids-page.vercel.app/blog/rompecabezas-beneficios-ninos.html)
 - [Tiempo de pantalla en niños pequeños](https://lulu-kids-page.vercel.app/blog/tiempo-de-pantalla-rutina.html)
 
-## Parent Guides in English (25)
+## Parent Guides in English (26)
+- [Active play at home for ages 2 to 6](https://lulu-kids-page.vercel.app/en/blog/juegos-de-movimiento-motricidad-gruesa.html): Active play at home for children aged 2 to 6: balance, jumping, throwing, rainy-day games and how much physical activity the WHO recommends.
 - [Kids and screens news 2026: what changed](https://lulu-kids-page.vercel.app/en/blog/noticias-ninos-pantallas-2026.html): 2026 news on kids and screens: UK under-5 guidance, the AAP policy statement and the updated COPPA rule, with source links and our commentary.
 - [Parental controls on Android with Family Link](https://lulu-kids-page.vercel.app/en/blog/controles-parentales-android-family-link.html): How to set up Google Family Link step by step: child account, daily limit, downtime, app approvals, content filters and common mistakes to avoid.
 - [Toddler tantrums: what to do and what to avoid](https://lulu-kids-page.vercel.app/en/blog/rabietas-berrinches-ninos.html): How to handle tantrums from ages 1 to 5: staying calm, safety, limits, prevention, screens and when to talk to your pediatrician.
