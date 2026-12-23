@@ -16,6 +16,8 @@ for (const p of all) {
   if (!desc || desc.length > 160) err(p, `description ${desc && desc.length} chars (>160)`);
   if (seenT[title]) err(p, `dup title with ${seenT[title]}`); seenT[title] = p;
   if (seenD[desc]) err(p, `dup description with ${seenD[desc]}`); seenD[desc] = p;
+  for (const m of h.matchAll(/<meta [^>]*>/g)) if (!/^<meta(\s+[\w:-]+(="[^"]*")?)*\s*\/?>$/.test(m[0])) err(p, `malformed meta (unescaped quote?) ${m[0].slice(0, 60)}`);
+  if ((title || '').split('Lulu Kids').length > 2) err(p, 'brand twice in title');
   if (!h.includes(`<html lang="${en ? 'en' : 'es'}"`)) err(p, 'html lang');
   const canon = g(/<link rel="canonical" href="([^"]*)"/);
   if (p !== 'privacy.html') {
