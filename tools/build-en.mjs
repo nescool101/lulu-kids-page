@@ -17,6 +17,12 @@ const EN = { // en title/description for non-article pages (articles take theirs
 };
 // Short SEO titles (<=47 chars + " | Lulu Kids") per article: [es, en]. Optional desc overrides when the default is >160 chars.
 const TITLES = {
+  'juegos-de-movimiento-motricidad-gruesa': ['Juegos de movimiento en casa: 2 a 6 años', 'Active play at home for ages 2 to 6'],
+  'noticias-ninos-pantallas-2026': ['Noticias 2026: niños, pantallas y privacidad', 'Kids and screens news 2026: what changed'],
+  'controles-parentales-android-family-link': ['Controles parentales en Android con Family Link', 'Parental controls on Android with Family Link'],
+  'rabietas-berrinches-ninos': ['Rabietas en niños: qué hacer y qué evitar', 'Toddler tantrums: what to do and what to avoid'],
+  'motricidad-fina-actividades': ['Motricidad fina: actividades de 2 a 6 años', 'Fine motor activities for ages 2 to 6'],
+  'actividades-vacaciones-navidad-ninos': ['Vacaciones de Navidad: actividades con niños', 'Winter break activities for kids at home'],
   'animales-vocabulario-curiosidad': ['Animales para niños: vocabulario y curiosidad', 'Animals for kids: vocabulary and curiosity'],
   'apps-seguras-ninos-checklist': ['Apps seguras para niños: lista para padres', 'Safe apps for kids: a parent checklist'],
   'aprender-a-perder-frustracion-juegos': ['Aprender a perder: frustración en los juegos', 'Learning to lose: frustration in games'],
@@ -78,6 +84,12 @@ const faqLd = (h, i) => { const sec = [...h.matchAll(/<section class="faq">(.*?)
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q.map(([, a, b]) => ({ '@type': 'Question', name: t(a), acceptedAnswer: { '@type': 'Answer', text: t(b) } })) })}</script>`; };
 const FAQ_RE = /<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","@type":"FAQPage".*?<\/script>\n?/;
 const esc = s => s.replace(/"/g, '&quot;');
+// og:locale + image size/alt on every page (idempotent)
+const social = h => {
+  if (!h.includes('property="og:image:width"')) h = h.replace(/<meta property="og:image" content="[^"]*">/, '$&\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Lulu Kids">');
+  if (!h.includes('property="og:locale"')) h = h.replace(/<meta property="og:site_name"[^>]*>/, '$&\n<meta property="og:locale" content="es_ES">\n<meta property="og:locale:alternate" content="en_US">');
+  return h;
+};
 for (const p of pages()) {
   let h = readFileSync(p, 'utf8');
   // 1) sources: hreflang block (replace any old one) after canonical
@@ -88,6 +100,10 @@ for (const p of pages()) {
   if (p === 'index.html') h = h.replace(/<title>.*?<\/title>/, '<title>Lulu Kids – Juegos educativos para niños</title>');
   if (ds) h = h.replace(/(<meta name="description" content=")[^"]*/, `$1${esc(ds)}`);
   h = h.replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">');
+  h = social(h);
+  // Article JSON-LD: brand author is an Organization; image = 1200x630 card, not the 180px touch icon
+  h = h.replace(/"author":\{"@type":"Person","name":"Lulu Kids"/, '"author":{"@type":"Organization","name":"Lulu Kids"')
+    .replace(/("image":"https:\/\/lulu-kids-page\.vercel\.app\/)apple-touch-icon\.png(","author")/, '$1og-1200x630.png$2');
   const sw = /<button([^>]*)onclick="L\([^"]*"([^>]*)>(.*?)<\/button>/;
   h = h.replace(sw, `<a class="langsw" href="${href(p, 1)}" hreflang="en" lang="en">English</a>`)
     .replace('<script src="/blog/blog.js"></script>\n', '')
@@ -104,7 +120,7 @@ for (const p of pages()) {
   if (faqLd(h, 0)) h = h.replace(/(<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","@type":"BreadcrumbList".*?<\/script>)/, `$1\n${faqLd(h, 0)}`);
   writeFileSync(p, h);
   // 2) English twin
-  const [t, d] = enMeta(p, h, cards), title = p === 'index.html' ? t : t + ' | Lulu Kids', cu = url(p, 1);
+  const [t, d] = enMeta(p, h, cards), title = /Lulu Kids/.test(t) ? t : t + ' | Lulu Kids', cu = url(p, 1);
   let e = strip(h, 'es').replace('<html lang="es">', '<html lang="en">');
   e = e.replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(d)}`)
@@ -144,6 +160,8 @@ for (const p of pages()) {
   e = e.replace(/<a class="langsw"[^>]*>.*?<\/a>/, `<a class="langsw" href="${es}" hreflang="es" lang="es">Español</a>`).replace(/href="\/privacy\.html"/g, 'href="/privacy.html#en"');
   const out = 'en/' + p; mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, e);
 }
+
+writeFileSync('privacy.html', social(readFileSync('privacy.html', 'utf8')));
 
 // sitemap.xml: every page in es + en with xhtml alternates; privacy.html is bilingual (single entry)
 const mod = p => (readFileSync(p, 'utf8').match(/"dateModified":\s*"([\d-]+)"/) || [])[1];
